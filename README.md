@@ -9,6 +9,7 @@ Escape room virtual cooperativo para 8 puestos (9 personas) jugado desde el móv
 | Documento | Contenido |
 |---|---|
 | [docs/SPEC.md](docs/SPEC.md) | Especificación completa: experiencia, mecánicas, pantallas, game master, requisitos técnicos |
+| [docs/GUION.md](docs/GUION.md) | Guion completo: historia, giro, fichas, pruebas con solución, herramientas. Contiene spoilers |
 | [docs/PLAYERS.md](docs/PLAYERS.md) | Jugadores, puestos y material personal para los acertijos |
 | [docs/PLAN.md](docs/PLAN.md) | Plan por pasos y estado de cada uno |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Registro de decisiones con fecha y motivo |

@@ -12,3 +12,12 @@
 | 2026-12-20 | Asistente guía con textos guionizados, sin LLM (se valorará en el futuro) | Simplicidad y control del guion |
 | 2026-12-20 | Cloudflare Workers + Durable Objects | Tiempo real y despliegue en dominio propio |
 | 2026-12-20 | Cada paso del plan se trabaja en un hilo separado | Organización de Hugo |
+| 2026-12-20 | Título: «Desconexión». IA = OMNIA; asistente = NAOMI (anagrama) | El anagrama es una pista justa que se puede descubrir antes del giro |
+| 2026-12-20 | Identidad del navegante por indicativo de radio: Kilo India Kilo Echo | Encaja con la navegación y produce un «¡ajá!» colectivo al reunir los trozos |
+| 2026-12-20 | Palabra de apagado: MARCOS, el único sin huella digital | Da un papel al bebé y al puesto compartido en el clímax |
+| 2026-12-20 | Pilares: colaboración asimétrica, falsa seguridad, transición a la realidad | Consejos de diseño aportados por Hugo |
+| 2026-12-20 | 5 pruebas: P1 Invernadero, P2 Cámara, P3 Puerto, P4 Subasta, P5 Indicativo + Apagón | Cada una cruza 3-4 puestos y usa su profesión |
+| 2026-12-20 | Cada puesto salvo Kike recibe una señal del giro | Cadena secreta repartida: nadie lo descubre solo y Kike no se delata |
+| 2026-12-20 | Algunas herramientas son llaves de pasos posteriores | Cadenas de valor: el kit tiene uso dentro del juego |
+| 2026-12-20 | Sin derrota: cuentas atrás ampliables por el GM | Partida de 30 min entre amigos; no debe atascarse |
+| 2026-12-20 | Volcar el guion a `content/` en el paso 2, cuando exista el esquema del motor | Evitar definir el formato de datos dos veces |
