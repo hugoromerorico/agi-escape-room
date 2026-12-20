@@ -1,6 +1,6 @@
 # Especificación
 
-Estado: guion v1 (2026-12-20), pendiente de revisión. El detalle de historia, fichas, pruebas, soluciones y reparto está en [`GUION.md`](GUION.md); aquí solo las reglas que afectan al motor.
+Estado: guion v1.2 y motor v1 (2026-12-20). El detalle de historia, fichas, pruebas, soluciones y reparto está en [`GUION.md`](GUION.md) y, como datos, en [`content/desconexion.ts`](../content/desconexion.ts); aquí solo las reglas que afectan al motor.
 
 Título del juego: **Desconexión**.
 
@@ -50,10 +50,11 @@ Pilares de diseño (filtro para cada prueba): **colaboración asimétrica**, **f
 - Cada prueba define: equipo, información por puesto, solución (validada en servidor), pistas escalonadas, y herramientas que desbloquea.
 - Pruebas: P1 Invernadero, P2 Cámara acorazada, P3 Puerto, P4 Subasta, P5 Indicativo + Apagón.
 - Respuestas normalizadas en el servidor (sin mayúsculas, tildes ni espacios); algunas tienen respuestas trampa con texto propio.
-- Pistas automáticas a los 3, 5 y 7 minutos, o enviadas por el GM.
+- Solo los puestos del equipo pueden enviar la respuesta de su prueba; los demás ven el título y el equipo, y ayudan hablando.
+- Pistas automáticas a los 3, 5 y 7 minutos, o enviadas por el GM. Llegan solo al equipo de la prueba.
 - **Llaves del kit:** algunos pasos exigen usar una herramienta del inventario (botón "usar") para mostrar un documento.
-- **Votación:** P5a muestra la lista de presentes en cada móvil; el servidor cuenta los votos y solo muestra el resultado cuando han votado todos.
-- **Pulsación simultánea:** el cierre de P5 exige que los 8 puestos pulsen en una ventana de 5 segundos.
+- **Votación:** P5a muestra la lista de presentes en cada móvil; el servidor cuenta los votos y solo muestra el resultado cuando han votado todos. Se puede cambiar el voto hasta entonces.
+- **Pulsación simultánea:** el cierre de P5 exige que los 8 puestos pulsen en una ventana de 5 segundos. Si la primera pulsación caduca sin que lleguen todas, se borran y sale «Otra vez. Juntos.».
 - **Elementos por puesto:** traducción automática que omite una frase (Belén + Alexander), letra pequeña legible solo para Guille, color exacto de los logos visible solo para Elba, Morse por parpadeo y vibración para Kike.
 - Si un equipo termina antes, se le invita a ayudar al otro.
 
@@ -83,6 +84,17 @@ hoja grande, hoja pequeña, sacacorchos, punzón perforador y punzón de costura
 - Lanzar el final manualmente si hace falta.
 - Acceso protegido por un enlace o clave privada.
 
+Implementado (paso 2) en `/gm`:
+- Crear partida con la clave de GM; cada partida tiene un código y 8 enlaces secretos (copiar o abrir).
+- Puestos: conexión en directo, quién está listo, voto actual, reiniciar el móvil de un puesto.
+- Pruebas: tiempo, solución, intentos de los jugadores, pistas enviadas y la siguiente; botones «Enviar pista» y «Resolver».
+- Fases: empezar, avanzar, ir a cualquier fase (también al final), +1 min a la cuenta atrás, activar o desactivar las pistas automáticas.
+- Votación: recuento en directo, cerrar la ronda o forzar un resultado (p. ej. lanzar el giro).
+- Mensaje libre con la voz elegida (VERA, OMNIA, el farero, sistema) a todos o a un puesto.
+- Kit: dar o quitar herramientas a mano.
+- Modo ensayo: los 8 móviles en una rejilla dentro del panel.
+- Reiniciar la partida (conserva los enlaces).
+
 ## 9. Requisitos técnicos
 
 - Cloudflare Workers + un Durable Object por partida como fuente de verdad, con WebSockets hacia todos los móviles y el panel.
@@ -93,3 +105,14 @@ hoja grande, hoja pequeña, sacacorchos, punzón perforador y punzón de costura
 - Sin LLM; textos guionizados.
 - Despliegue en un dominio de Hugo _(pendiente: qué dominio)_.
 - Modo ensayo: simular los 8 puestos desde un solo navegador.
+
+## 10. Motor (implementación)
+
+- `content/desconexion.ts`: el guion como datos, tipado con `src/motor/tipos.ts`. Cambiar la historia = editar este archivo.
+- `src/motor/`: lógica pura y probada (`partida.ts`: fases, respuestas, pistas, kit, votación, pulsación; `vistas.ts`: lo que ve cada puesto y el GM).
+- `src/worker.ts`: Worker y Durable Object `Partida` (uno por partida, WebSockets con hibernación, alarmas para pistas y avances por tiempo).
+- `src/cliente/`: web del jugador y panel de GM en TypeScript sin frameworks; se empaqueta en `public/js` y nunca importa `content/`.
+- Rutas: `/p/<partida>/<enlace>` jugador, `/gm` y `/gm/<partida>` panel, `POST /api/partidas` crear partida, `/api/partidas/<partida>/ws` WebSocket.
+- Fases: narrativa (avanza cuando pulsan los 8 o el GM), pruebas (avanza sola al resolverse todas), votación y final. Una fase puede avanzar sola tras N segundos (el giro, a los 25 s) y tener cuenta atrás (el apagón, 3:00 desde que empieza).
+- El servidor manda a cada puesto solo su vista: sus documentos, los textos de la fase actual y los mensajes dirigidos a él. Los documentos cerrados con una herramienta no viajan hasta que se abren. El CSS y el JS del cliente no contienen nombres de fases ni textos del guion.
+- Pendiente para el paso 3: visuales (rueda de codones, banderas, jarrones), navaja que se monta, negro de 3 s y licencia de navegante del final.

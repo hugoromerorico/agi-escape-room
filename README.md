@@ -15,6 +15,28 @@ Escape room virtual cooperativo para 8 puestos (9 personas) jugado desde el móv
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Registro de decisiones con fecha y motivo |
 | [CLAUDE.md](CLAUDE.md) | Normas de trabajo para mantener el proyecto |
 
-## Stack previsto
+## Stack
 
 Cloudflare Workers + Durable Objects (estado de cada partida y WebSockets), web móvil estática servida por el propio Worker, despliegue en un dominio de Hugo.
+
+| Carpeta | Contenido |
+|---|---|
+| `content/` | El guion como datos (textos, documentos, soluciones, pistas, reparto) |
+| `src/motor/` | Lógica de la partida y vistas filtradas por puesto |
+| `src/worker.ts` | Worker y Durable Object de cada partida |
+| `src/cliente/` | Web del jugador y panel de game master |
+| `public/` | HTML y CSS estáticos |
+| `test/` | Tests de la lógica de partida |
+
+## Uso
+
+```sh
+npm install
+cp .dev.vars.example .dev.vars   # elige la clave de GM
+npm run dev                      # http://localhost:8787/gm
+npm test
+```
+
+En el panel (`/gm`) se crea una partida y salen los 8 enlaces, uno por puesto. «Modo ensayo» muestra los 8 móviles a la vez.
+
+Despliegue: `npx wrangler secret put GM_CLAVE` una vez y después `npm run deploy`.
