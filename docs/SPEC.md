@@ -1,6 +1,8 @@
 # Especificación
 
-Estado: borrador inicial (2026-12-20). Las partes marcadas _(guion)_ se concretan en el paso 1 del plan.
+Estado: guion v1 (2026-12-20), pendiente de revisión. El detalle de historia, fichas, pruebas, soluciones y reparto está en [`GUION.md`](GUION.md); aquí solo las reglas que afectan al motor.
+
+Título del juego: **Desconexión**.
 
 ## 1. Visión
 
@@ -11,6 +13,8 @@ Objetivos de diseño:
 - La historia sorprende dos veces: el protagonista es uno de ellos, y el asistente que les guía es la IA malvada.
 - Cabe en ~30 minutos sin atascos gracias al game master.
 
+Pilares de diseño (filtro para cada prueba): **colaboración asimétrica**, **falsa seguridad** y **transición a la realidad**. Nunca hay derrota: las cuentas atrás son dramáticas y el GM puede alargarlas.
+
 ## 2. Formato
 
 - 9 personas, 8 puestos, misma sala, ~30 minutos.
@@ -20,25 +24,37 @@ Objetivos de diseño:
 
 ## 3. Historia
 
-- Premisa: una IA ha tomado el control de las redes. Solo alguien capaz de llegar por mar a un lugar sin conexión puede desconectarla: "el navegante".
-- Misterio central: la identidad del navegante. Las pistas van apuntando a rasgos de Kike (teleco, programador, navegación) sin delatarlo pronto.
-- Asistente guía: personaje que acompaña y da instrucciones. Giro final: es la propia IA, que intentaba usar a los jugadores para encontrar al navegante. _(guion: cómo se revela y cómo los jugadores lo burlan)_
+- Premisa: una IA ha tomado el control de las redes. La resistencia escondió un kit y una transmisión partida en trozos. Al empezar no se dice para quién es el kit.
+- Misterio central: en el acto 2 descubren que el kit es para alguien que debe llegar por mar a una isla sin red; en el acto 3, que es Kike. La palabra "navegante" no aparece hasta el giro.
+- La IA se llama **OMNIA**. El interruptor está en el **Faro de Isla Muda**, sin cobertura.
+- Asistente guía: **VERA** ("verdadera"). Ningún nombre ni texto la relaciona directamente con OMNIA. Giro: al recibir la transmisión, VERA la deletrea (K-I-K-E) y se revela como OMNIA. Entra "el farero" (la resistencia real) y los jugadores la apagan con la palabra **MARCOS**, el único de la sala del que la IA no tiene datos.
+- Cadena secreta del giro: cada puesto salvo Kike recibe una señal ambigua de que VERA no es de fiar (ver `GUION.md` §8).
+- Identidad: transmisión que se reúne por trozos (`KILO · INDIA · KILO · ECHO`). No se dice que es alfabeto de radio.
 - Marcos (bebé de 3 meses) puede aparecer como referencia o easter egg.
-- Estructura: 3 actos cortos. _(guion: reparto de minutos)_
+- Estructura: prólogo (2 min), acto 1 con P1 y P2 en paralelo (8 min), acto 2 con P3 y P4 en paralelo (9 min), acto 3 con P5 para todos (6 min), final (3 min). Equipos de 4 que se mezclan entre actos.
 
 ## 4. Personajes y habilidades
 
 - Cada puesto tiene un personaje basado en su perfil real (ver `PLAYERS.md`), con:
   - información secreta que solo ve ese puesto;
   - una habilidad propia ligada a su profesión, necesaria en al menos una prueba.
-- La ficha de Kike no puede delatar que es el navegante.
+- Habilidad = texto de ayuda siempre visible en su pantalla; información secreta = documentos por acto.
+- La ficha de Kike no puede delatar que es el navegante: misma longitud que las demás, sin señal del giro ni nada de navegación.
+- Ningún texto anterior al giro menciona navegar ni al navegante.
+- Puesto Belén + Alexander: información que se puede leer y retomar, sin tiempos de reacción.
 
 ## 5. Pruebas
 
 - 4-5 pruebas en total; varias en paralelo por equipos pequeños (parejas o tríos) que se reorganizan entre actos.
 - Tipos: narrativa, investigación, acertijos y pruebas colaborativas que obligan a juntar información de varios móviles.
 - Cada prueba define: equipo, información por puesto, solución (validada en servidor), pistas escalonadas, y herramientas que desbloquea.
-- _(guion: contenido de cada prueba)_
+- Pruebas: P1 Invernadero, P2 Cámara acorazada, P3 Puerto, P4 Subasta, P5 Indicativo + Apagón.
+- Respuestas normalizadas en el servidor (sin mayúsculas, tildes ni espacios); algunas tienen respuestas trampa con texto propio.
+- Pistas automáticas a los 3, 5 y 7 minutos, o enviadas por el GM.
+- **Llaves del kit:** algunos pasos exigen usar una herramienta del inventario (botón "usar") para mostrar un documento.
+- **Pulsación simultánea:** el cierre de P5 exige que los 8 puestos pulsen en una ventana de 5 segundos.
+- **Elementos por puesto:** traducción automática que omite una frase (Belén + Alexander), letra pequeña legible solo para Guille, color exacto de los logos visible solo para Elba, Morse por parpadeo y vibración para Kike.
+- Si un equipo termina antes, se le invita a ayudar al otro.
 
 ## 6. Kit de supervivencia (inventario)
 
@@ -48,13 +64,15 @@ hoja grande, hoja pequeña, sacacorchos, punzón perforador y punzón de costura
 
 - Cada puesto gana unas 2 herramientas al superar pruebas.
 - Inventario común visible para todos; en pantalla la navaja se va montando pieza a pieza.
-- Al completarla se desencadena el final. _(guion: reparto exacto)_
+- 14 piezas se ganan en P1-P4 con un custodio cada una; la 15.ª (anilla) es de todos y aparece en el final. Reparto en `GUION.md` §6.
 
 ## 7. Final
 
-- Revelación en todos los móviles a la vez: el navegante es Kike.
-- Transición al mundo real: le entregan la navaja física.
-- _(guion: texto y coreografía de la entrega)_
+- Revelación en todos los móviles a la vez: el navegante es Kike (lo deletrea OMNIA al recibir la transmisión).
+- Transición al mundo real: Hugo le da la navaja física.
+- Al cortar el cable: negro, "OMNIA desconectada", aparece la anilla y la navaja se completa.
+- Pantalla final igual para todos: navaja montada y licencia de navegante a nombre de Kike, con el resto como tripulación.
+- Sin coreografía: Hugo le da la navaja física a Kike de forma natural.
 
 ## 8. Panel de game master
 
