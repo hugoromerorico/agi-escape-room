@@ -11,7 +11,7 @@ Cada paso se trabaja en un hilo propio. Al terminar un paso, actualiza su estado
 
 ## Pendientes abiertos
 
-- Qué dominio usar, y crear la clave de GM en Cloudflare (`npx wrangler secret put GM_CLAVE`).
+- Crear la clave de GM en Cloudflare (`npm run secreto`) y hacer el primer despliegue (`npm run deploy`). Configuración lista en el PR de despliegue.
 - Revisar las frases de VERA para cada voto y las respuestas trampa nuevas (`content/desconexion.ts`).
 - Fecha de la partida.
 - Opcional: matices y bromas internas para las fichas (ver `GUION.md` §10).

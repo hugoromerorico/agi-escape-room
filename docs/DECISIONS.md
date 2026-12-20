@@ -38,3 +38,5 @@
 | 2026-12-20 | Modo ensayo como rejilla de los 8 móviles en el panel de GM | Probar la partida entera desde un ordenador |
 | 2026-12-20 | Stack: TypeScript, esbuild, Vitest y Wrangler; sin frameworks en el cliente | Dependencias mínimas |
 | 2026-12-20 | Una sola URL por partida y pantalla inicial para elegir el nombre, en lugar de un enlace secreto por puesto | Hugo: más sencillo de repartir. Se confía en que nadie elija el nombre de otro |
+| 2026-12-20 | Dominio: `cherrykite.com/agi`, con el mismo método que `micros` (rutas del Worker en `wrangler.jsonc`, despliegue local con Wrangler, sin CI) | Decisión de Hugo: reutilizar su dominio y su forma de desplegar |
+| 2026-12-20 | Todo el juego vive bajo `/agi` también en local, con los estáticos en `public/agi/` | Mismas URLs en local y en producción; ninguna ruta suelta en la raíz del dominio compartido |
