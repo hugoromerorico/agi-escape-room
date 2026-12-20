@@ -18,7 +18,7 @@ Pilares de diseño (filtro para cada prueba): **colaboración asimétrica**, **f
 ## 2. Formato
 
 - 9 personas, 8 puestos, misma sala, ~30 minutos.
-- Cada puesto entra con un enlace personal (sin registro) y ve solo su pantalla.
+- Todos abren la misma URL de la partida (sin registro), eligen su nombre en la pantalla inicial y pasan a su pantalla personal, que solo muestra lo suyo. Al recargar siguen en su puesto; desde la ficha pueden cambiar de nombre si se equivocan.
 - Puesto compartido Belén + Alexander: sus pruebas deben poder pausarse y retomarse por cualquiera de los dos.
 - Hugo dirige como game master desde su propio panel.
 
@@ -85,7 +85,7 @@ hoja grande, hoja pequeña, sacacorchos, punzón perforador y punzón de costura
 - Acceso protegido por un enlace o clave privada.
 
 Implementado (paso 2) en `/gm`:
-- Crear partida con la clave de GM; cada partida tiene un código y 8 enlaces secretos (copiar o abrir).
+- Crear partida con la clave de GM; cada partida tiene un código y una URL para todos (copiar). También se puede abrir la pantalla de cualquier puesto.
 - Puestos: conexión en directo, quién está listo, voto actual, reiniciar el móvil de un puesto.
 - Pruebas: tiempo, solución, intentos de los jugadores, pistas enviadas y la siguiente; botones «Enviar pista» y «Resolver».
 - Fases: empezar, avanzar, ir a cualquier fase (también al final), +1 min a la cuenta atrás, activar o desactivar las pistas automáticas.
@@ -93,7 +93,7 @@ Implementado (paso 2) en `/gm`:
 - Mensaje libre con la voz elegida (VERA, OMNIA, el farero, sistema) a todos o a un puesto.
 - Kit: dar o quitar herramientas a mano.
 - Modo ensayo: los 8 móviles en una rejilla dentro del panel.
-- Reiniciar la partida (conserva los enlaces).
+- Reiniciar la partida (conserva la URL).
 
 ## 9. Requisitos técnicos
 
@@ -112,7 +112,7 @@ Implementado (paso 2) en `/gm`:
 - `src/motor/`: lógica pura y probada (`partida.ts`: fases, respuestas, pistas, kit, votación, pulsación; `vistas.ts`: lo que ve cada puesto y el GM).
 - `src/worker.ts`: Worker y Durable Object `Partida` (uno por partida, WebSockets con hibernación, alarmas para pistas y avances por tiempo).
 - `src/cliente/`: web del jugador y panel de GM en TypeScript sin frameworks; se empaqueta en `public/js` y nunca importa `content/`.
-- Rutas: `/p/<partida>/<enlace>` jugador, `/gm` y `/gm/<partida>` panel, `POST /api/partidas` crear partida, `/api/partidas/<partida>/ws` WebSocket.
+- Rutas: `/p/<partida>` elegir nombre, `/p/<partida>/<puesto>` jugador, `GET /api/partidas/<partida>` nombres de los puestos, `/gm` y `/gm/<partida>` panel, `POST /api/partidas` crear partida, `/api/partidas/<partida>/ws` WebSocket.
 - Fases: narrativa (avanza cuando pulsan los 8 o el GM), pruebas (avanza sola al resolverse todas), votación y final. Una fase puede avanzar sola tras N segundos (el giro, a los 25 s) y tener cuenta atrás (el apagón, 3:00 desde que empieza).
 - El servidor manda a cada puesto solo su vista: sus documentos, los textos de la fase actual y los mensajes dirigidos a él. Los documentos cerrados con una herramienta no viajan hasta que se abren. El CSS y el JS del cliente no contienen nombres de fases ni textos del guion.
 - Pendiente para el paso 3: visuales (rueda de codones, banderas, jarrones), navaja que se monta, negro de 3 s y licencia de navegante del final.

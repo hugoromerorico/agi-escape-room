@@ -199,7 +199,6 @@ export interface Estado {
   fase: number;
   faseInicio: number | null;
   cuentaFin: number | null;
-  tokens: Record<string, PuestoId>;
   listos: PuestoId[];
   pruebas: Record<string, EstadoPrueba>;
   votacion: EstadoVotacion;

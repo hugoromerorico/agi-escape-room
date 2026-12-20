@@ -1,11 +1,11 @@
 // Web móvil de cada puesto. Solo pinta la vista que manda el servidor.
 
 import type { DocumentoVista, VistaJugador } from "../motor/vistas";
-import { conectar, el, hora, mmss } from "./comun";
+import { conectar, el, hora, mmss, type Conexion } from "./comun";
 
 type Pestana = "ahora" | "ficha" | "kit" | "mensajes";
 
-const [, , idPartida, token] = location.pathname.split("/");
+const [, , idPartida, puestoElegido] = location.pathname.split("/");
 const raiz = document.getElementById("app")!;
 
 let vista: VistaJugador | null = null;
@@ -17,8 +17,11 @@ const traducciones = new Set<string>();
 let aviso: { ok: boolean; texto: string; voz?: string } | null = null;
 let avisoTimer: number | undefined;
 
-const conexion = conectar(
-  `/api/partidas/${idPartida}/ws?token=${encodeURIComponent(token ?? "")}`,
+let conexion: Conexion;
+
+function jugar() {
+  conexion = conectar(
+  `/api/partidas/${idPartida}/ws?puesto=${encodeURIComponent(puestoElegido)}`,
   (datos) => {
     if (datos.t === "estado") {
       const nuevos = datos.mensajes.filter((m: { id: number }) => m.id > ultimoMensajeAvisado);
@@ -41,6 +44,7 @@ const conexion = conectar(
     pintarCabecera();
   },
 );
+}
 
 function enviar(datos: unknown) {
   if (!conexion.enviar(datos)) mostrarAviso({ ok: false, texto: "Sin conexión. Reintentando…" });
@@ -258,6 +262,7 @@ function pintarFicha(): HTMLElement {
     vista!.archivo.length
       ? el("div", { class: "archivo" }, el("h2", {}, "Archivo"), vista!.archivo.map((a) => el("details", {}, el("summary", {}, a.titulo), a.documentos.map(documento))))
       : null,
+    el("p", { class: "centro" }, el("a", { class: "tenue", href: `/p/${idPartida}` }, "¿No eres tú? Cambiar de nombre")),
   );
 }
 
@@ -357,5 +362,45 @@ function pintar() {
   pintarPestanas();
 }
 
-setInterval(actualizarReloj, 1000);
-pintarCabecera();
+// ---------- Pantalla de elegir nombre ----------
+
+async function elegir() {
+  document.getElementById("pestanas")!.hidden = true;
+  const cab = document.getElementById("cabecera")!;
+  cab.replaceChildren(el("span", { class: "marca" }, "Desconexión"));
+  const r = await fetch(`/api/partidas/${idPartida}`).catch(() => null);
+  if (!r?.ok) {
+    raiz.replaceChildren(el("div", { class: "espera" }, el("p", {}, "No encuentro esta partida. Revisa el enlace.")));
+    return;
+  }
+  const datos = (await r.json()) as { puestos: { id: string; nombre: string; conectado: boolean }[] };
+  const anterior = localStorage.getItem(`puesto:${idPartida}`);
+  raiz.replaceChildren(
+    el(
+      "div",
+      { class: "elegir" },
+      el("h2", {}, "¿Quién eres?"),
+      el("p", { class: "tenue" }, "Elige tu nombre. Lo que veas en tu pantalla es solo para ti."),
+      datos.puestos.map((p) =>
+        el(
+          "a",
+          {
+            class: `quien ${p.id === anterior ? "anterior" : ""}`,
+            href: `/p/${idPartida}/${p.id}`,
+            onclick: () => localStorage.setItem(`puesto:${idPartida}`, p.id),
+          },
+          el("span", {}, p.nombre),
+          p.conectado ? el("span", { class: "tenue" }, "ya conectado") : null,
+        ),
+      ),
+    ),
+  );
+}
+
+if (puestoElegido) {
+  jugar();
+  setInterval(actualizarReloj, 1000);
+  pintarCabecera();
+} else {
+  elegir();
+}

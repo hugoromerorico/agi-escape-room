@@ -54,21 +54,27 @@ export default {
         await stub.iniciar(id);
         return json({ id });
       }
-      // GET /api/partidas/:id/ws?token=… (jugador) o ?clave=… (GM)
+      // GET /api/partidas/:id → nombres de los puestos para la pantalla de elegir
+      if (partes[1] === "partidas" && partes.length === 3 && req.method === "GET") {
+        if (!/^[a-z0-9]{4,12}$/.test(partes[2])) return json({ error: "Partida no encontrada" }, 404);
+        const resumen = await env.PARTIDA.get(env.PARTIDA.idFromName(partes[2])).resumen();
+        return resumen ? json(resumen) : json({ error: "Partida no encontrada" }, 404);
+      }
+      // GET /api/partidas/:id/ws?puesto=… (jugador) o ?clave=… (GM)
       if (partes[1] === "partidas" && partes[3] === "ws" && partes.length === 4) {
         if (req.headers.get("upgrade") !== "websocket") return new Response("Se esperaba WebSocket", { status: 426 });
         const id = partes[2];
         if (!/^[a-z0-9]{4,12}$/.test(id)) return new Response("Partida no válida", { status: 404 });
         const clave = url.searchParams.get("clave");
-        const token = url.searchParams.get("token");
+        const puesto = url.searchParams.get("puesto");
         const destino = new URL("https://partida/ws");
         if (clave !== null) {
           if (!claveValida(env, clave)) return new Response("Clave incorrecta", { status: 401 });
           destino.searchParams.set("rol", "gm");
-        } else if (token) {
-          destino.searchParams.set("token", token);
+        } else if (puesto) {
+          destino.searchParams.set("puesto", puesto);
         } else {
-          return new Response("Falta el enlace", { status: 400 });
+          return new Response("Falta el puesto", { status: 400 });
         }
         const stub = env.PARTIDA.get(env.PARTIDA.idFromName(id));
         return stub.fetch(new Request(destino, req));
@@ -76,7 +82,7 @@ export default {
       return json({ error: "No encontrado" }, 404);
     }
 
-    if (partes[0] === "p" && partes.length === 3) return servirPagina(req, env, "/jugador");
+    if (partes[0] === "p" && (partes.length === 2 || partes.length === 3)) return servirPagina(req, env, "/jugador");
     if (partes[0] === "gm" && partes.length <= 2) return servirPagina(req, env, "/gm");
     return env.ASSETS.fetch(req);
   },
@@ -98,13 +104,21 @@ export class Partida extends DurableObject<Env> {
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong"));
   }
 
-  /** Crea el estado inicial con un enlace secreto por puesto. */
+  /** Crea el estado inicial de la partida. */
   async iniciar(id: string): Promise<void> {
     if (this.estado) return;
-    const tokens: Record<string, PuestoId> = {};
-    for (const p of guion.puestos) tokens[aleatorio(10)] = p.id;
-    this.estado = crearEstado(guion, id, Date.now(), tokens);
+    this.estado = crearEstado(guion, id, Date.now());
     await this.guardar();
+  }
+
+  /** Lo que necesita la pantalla de elegir nombre: sin nada del guion salvo los nombres. */
+  async resumen(): Promise<{ titulo: string; puestos: { id: PuestoId; nombre: string; conectado: boolean }[] } | null> {
+    if (!this.estado) return null;
+    const conectados = this.conectados();
+    return {
+      titulo: guion.titulo,
+      puestos: guion.puestos.map((p) => ({ id: p.id, nombre: p.nombre, conectado: conectados[p.id] > 0 })),
+    };
   }
 
   async fetch(req: Request): Promise<Response> {
@@ -114,8 +128,8 @@ export class Partida extends DurableObject<Env> {
     if (url.searchParams.get("rol") === "gm") {
       adjunto = { rol: "gm" };
     } else {
-      const puesto = this.estado.tokens[url.searchParams.get("token") ?? ""];
-      if (!puesto) return new Response("Enlace no válido", { status: 403 });
+      const puesto = url.searchParams.get("puesto") ?? "";
+      if (!guion.puestos.some((p) => p.id === puesto)) return new Response("Puesto no válido", { status: 404 });
       adjunto = { rol: "jugador", puesto };
     }
     const { 0: cliente, 1: servidor } = new WebSocketPair();

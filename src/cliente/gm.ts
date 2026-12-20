@@ -94,8 +94,7 @@ function nombre(id: string | null) {
 }
 
 function enlace(puesto: string): string {
-  const token = Object.entries(vista!.estado.tokens).find(([, p]) => p === puesto)?.[0];
-  return `${location.origin}/p/${idPartida}/${token}`;
+  return `${location.origin}/p/${idPartida}/${puesto}`;
 }
 
 function seccion(titulo: string, ...hijos: Parameters<typeof el>[2][]) {
@@ -139,12 +138,20 @@ function pintarPanel() {
   );
 
   // Puestos
+  const compartido = `${location.origin}/p/${idPartida}`;
   const puestos = seccion(
     "Puestos",
     el(
+      "p",
+      { class: "fila" },
+      "Enlace para todos: ",
+      el("a", { href: compartido, target: "_blank" }, compartido),
+      el("button", { class: "mini", onclick: () => navigator.clipboard.writeText(compartido) }, "Copiar"),
+    ),
+    el(
       "table",
       {},
-      el("tr", {}, ["Puesto", "Conexión", "Listo", "Voto", "Enlace", ""].map((t) => el("th", {}, t))),
+      el("tr", {}, ["Puesto", "Conexión", "Listo", "Voto", "", ""].map((t) => el("th", {}, t))),
       v.guion.puestos.map((p) =>
         el(
           "tr",
@@ -156,8 +163,7 @@ function pintarPanel() {
           el(
             "td",
             {},
-            el("button", { class: "mini", onclick: () => navigator.clipboard.writeText(enlace(p.id)) }, "Copiar"),
-            el("a", { class: "mini", href: enlace(p.id), target: "_blank" }, "Abrir"),
+            el("a", { class: "mini", href: enlace(p.id), target: "_blank" }, "Abrir su pantalla"),
           ),
           el("td", {}, el("button", { class: "mini secundario", onclick: () => accion({ t: "reiniciarPuesto", puesto: p.id }) }, "Reiniciar")),
         ),

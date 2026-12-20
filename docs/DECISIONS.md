@@ -28,7 +28,7 @@
 | 2026-12-20 | Sin anécdotas por ahora; Hugo puede añadir matices en las iteraciones finales | Decisión de Hugo |
 | 2026-12-20 | Guille y Adriana custodian una sola herramienta | Aprobado por Hugo |
 | 2026-12-20 | Guion como TypeScript tipado (`content/desconexion.ts`) en vez de JSON | El compilador avisa si falta un campo o una referencia; sigue siendo solo datos |
-| 2026-12-20 | Un enlace secreto por puesto y partida; panel de GM con una clave (`GM_CLAVE`) | Sin registro; nadie puede abrir la pantalla de otro (sobre todo la de Kike) |
+| 2026-12-20 | Panel de GM protegido con una clave (`GM_CLAVE`) | Solo Hugo ve soluciones y controles |
 | 2026-12-20 | Fases narrativas avanzan cuando pulsan los 8 o el GM; las de pruebas, solas al resolverse todas | Ritmo marcado por el grupo, con el GM como red de seguridad |
 | 2026-12-20 | Solo el equipo de una prueba puede enviar su respuesta | Mantiene los equipos; los demás ayudan hablando |
 | 2026-12-20 | El giro pasa solo al apagón a los 25 s; la cuenta atrás de 3:00 empieza en el apagón | Da tiempo a leer el giro sin que corra el reloj |
@@ -37,3 +37,4 @@
 | 2026-12-20 | Rueda de codones, banderas y catálogo, en texto por ahora | Los visuales son del paso 3; así ya se puede ensayar |
 | 2026-12-20 | Modo ensayo como rejilla de los 8 móviles en el panel de GM | Probar la partida entera desde un ordenador |
 | 2026-12-20 | Stack: TypeScript, esbuild, Vitest y Wrangler; sin frameworks en el cliente | Dependencias mínimas |
+| 2026-12-20 | Una sola URL por partida y pantalla inicial para elegir el nombre, en lugar de un enlace secreto por puesto | Hugo: más sencillo de repartir. Se confía en que nadie elija el nombre de otro |

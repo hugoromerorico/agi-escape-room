@@ -37,6 +37,6 @@ npm run dev                      # http://localhost:8787/gm
 npm test
 ```
 
-En el panel (`/gm`) se crea una partida y salen los 8 enlaces, uno por puesto. «Modo ensayo» muestra los 8 móviles a la vez.
+En el panel (`/gm`) se crea una partida y sale una URL para todos: cada uno la abre y elige su nombre. «Modo ensayo» muestra los 8 móviles a la vez.
 
 Despliegue: `npx wrangler secret put GM_CLAVE` una vez y después `npm run deploy`.

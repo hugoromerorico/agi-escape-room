@@ -28,7 +28,7 @@ export function normalizar(texto: string): string {
     .replace(/[^a-z0-9ñ]/g, "");
 }
 
-export function crearEstado(guion: Guion, id: string, ahora: number, tokens: Record<string, PuestoId>): Estado {
+export function crearEstado(guion: Guion, id: string, ahora: number): Estado {
   const estado: Estado = {
     version: 1,
     id,
@@ -36,7 +36,6 @@ export function crearEstado(guion: Guion, id: string, ahora: number, tokens: Rec
     fase: -1,
     faseInicio: null,
     cuentaFin: null,
-    tokens,
     listos: [],
     pruebas: {},
     votacion: { ronda: 1, votos: {}, ultimo: null },
@@ -341,7 +340,8 @@ export function accionGM(estado: Estado, guion: Guion, a: AccionGM, ahora: numbe
       for (const ep of Object.values(estado.pruebas)) delete ep.pulsaciones[a.puesto];
       return null;
     case "reiniciarPartida": {
-      const limpio = crearEstado(guion, estado.id, estado.creada, estado.tokens);
+      // Conserva el código de la partida: la URL compartida sigue valiendo.
+      const limpio = crearEstado(guion, estado.id, estado.creada);
       Object.assign(estado, limpio);
       return null;
     }

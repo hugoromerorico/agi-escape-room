@@ -41,8 +41,7 @@ function llegarA(id: string) {
 
 beforeEach(() => {
   t = T0;
-  const tokens = Object.fromEntries(PUESTOS.map((p, i) => [`tok${i}`, p]));
-  e = crearEstado(guion, "prueba", T0, tokens);
+  e = crearEstado(guion, "prueba", T0);
 });
 
 describe("normalizar", () => {
@@ -314,19 +313,18 @@ describe("game master", () => {
     expect(vistaJugador(e, guion, "elba", t).mensajes).toHaveLength(0);
   });
 
-  it("reiniciar la partida conserva enlaces y vuelve a la sala de espera", () => {
+  it("reiniciar la partida conserva el código y vuelve a la sala de espera", () => {
     llegarA("acto2");
-    const tokens = { ...e.tokens };
     gm({ t: "reiniciarPartida" });
     expect(e.fase).toBe(-1);
     expect(e.inventario).toHaveLength(0);
-    expect(e.tokens).toEqual(tokens);
+    expect(e.id).toBe("prueba");
   });
 
-  it("la vista del GM incluye soluciones y enlaces", () => {
+  it("la vista del GM incluye soluciones y puestos", () => {
     const v = vistaGM(e, guion, t, {});
     expect(v.guion.pruebas[0].soluciones).toContain("MAREA");
-    expect(Object.keys(v.estado.tokens)).toHaveLength(8);
+    expect(v.guion.puestos).toHaveLength(8);
   });
 });
 
@@ -339,7 +337,7 @@ describe("nada se revela antes de tiempo", () => {
 
   it("ninguna vista de jugador incluye soluciones ni textos futuros durante los actos 1 y 2", () => {
     for (const parada of ["prologo", "acto1", "interludio1", "acto2"]) {
-      e = crearEstado(guion, "x", T0, Object.fromEntries(PUESTOS.map((p, i) => [`tok${i}`, p])));
+      e = crearEstado(guion, "x", T0);
       llegarA(parada);
       const json = vistasJSON();
       for (const s of SECRETOS) expect(json, `${parada}: ${s}`).not.toContain(s);
@@ -352,10 +350,9 @@ describe("nada se revela antes de tiempo", () => {
     expect(vistasJSON()).not.toContain("Soy OMNIA");
   });
 
-  it("la vista del jugador no lleva tokens ni soluciones", () => {
+  it("la vista del jugador no lleva soluciones ni trampas", () => {
     llegarA("acto1");
     const json = JSON.stringify(vistaJugador(e, guion, "kike", t));
-    expect(json).not.toContain("tok0");
     expect(json).not.toContain("soluciones");
     expect(json).not.toContain("trampas");
   });
