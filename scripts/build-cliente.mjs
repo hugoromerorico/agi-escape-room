@@ -1,10 +1,10 @@
-// Empaqueta el código del cliente (src/cliente) en public/js.
+// Empaqueta el código del cliente (src/cliente) en public/agi/js.
 // El cliente nunca importa content/: el guion solo existe en el servidor.
 import { build } from "esbuild";
 
 await build({
   entryPoints: ["src/cliente/jugador.ts", "src/cliente/gm.ts"],
-  outdir: "public/js",
+  outdir: "public/agi/js",
   bundle: true,
   minify: true,
   format: "esm",

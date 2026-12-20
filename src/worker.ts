@@ -2,6 +2,7 @@
 
 import { DurableObject } from "cloudflare:workers";
 import { guion } from "../content/desconexion";
+import { BASE, partesRuta } from "./base";
 import { accionGM, accionJugador, crearEstado, siguienteAlarma, tick } from "./motor/partida";
 import type { AccionGM, AccionJugador, Estado, PuestoId } from "./motor/tipos";
 import { vistaGM, vistaJugador } from "./motor/vistas";
@@ -34,7 +35,7 @@ const json = (data: unknown, status = 200) =>
 
 function servirPagina(req: Request, env: Env, pagina: string): Promise<Response> {
   const url = new URL(req.url);
-  // Sin ".html": el servidor de estáticos redirige /x.html a /x.
+  // Sin ".html": el servidor de estáticos sirve /agi/x.html en /agi/x.
   url.pathname = pagina;
   return env.ASSETS.fetch(new Request(url, req));
 }
@@ -42,7 +43,12 @@ function servirPagina(req: Request, env: Env, pagina: string): Promise<Response>
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    const partes = url.pathname.split("/").filter(Boolean);
+    const partes = partesRuta(url.pathname);
+    // En producción solo llegan rutas de BASE; en local, la raíz lleva a la portada.
+    if (partes === null) {
+      if (url.pathname === "/") return Response.redirect(new URL(BASE, url).toString(), 302);
+      return new Response("No encontrado", { status: 404 });
+    }
 
     if (partes[0] === "api") {
       // POST /api/partidas → crea una partida nueva (solo GM)
@@ -82,8 +88,8 @@ export default {
       return json({ error: "No encontrado" }, 404);
     }
 
-    if (partes[0] === "p" && (partes.length === 2 || partes.length === 3)) return servirPagina(req, env, "/jugador");
-    if (partes[0] === "gm" && partes.length <= 2) return servirPagina(req, env, "/gm");
+    if (partes[0] === "p" && (partes.length === 2 || partes.length === 3)) return servirPagina(req, env, `${BASE}/jugador`);
+    if (partes[0] === "gm" && partes.length <= 2) return servirPagina(req, env, `${BASE}/gm`);
     return env.ASSETS.fetch(req);
   },
 } satisfies ExportedHandler<Env>;
