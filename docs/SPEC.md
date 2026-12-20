@@ -103,7 +103,7 @@ Implementado (paso 2) en `/gm`:
 - Contenido del juego como datos (`content/`), separado del motor.
 - Validación de respuestas en el servidor; el cliente nunca recibe soluciones ni textos de actos futuros.
 - Sin LLM; textos guionizados.
-- Despliegue en un dominio de Hugo _(pendiente: qué dominio)_.
+- Despliegue en `https://cherrykite.com/agi`, el dominio compartido de los proyectos de Hugo (mismo método que `micros`: rutas del Worker en `wrangler.jsonc` y despliegue desde su ordenador con Wrangler).
 - Modo ensayo: simular los 8 puestos desde un solo navegador.
 
 ## 10. Motor (implementación)
@@ -111,8 +111,9 @@ Implementado (paso 2) en `/gm`:
 - `content/desconexion.ts`: el guion como datos, tipado con `src/motor/tipos.ts`. Cambiar la historia = editar este archivo.
 - `src/motor/`: lógica pura y probada (`partida.ts`: fases, respuestas, pistas, kit, votación, pulsación; `vistas.ts`: lo que ve cada puesto y el GM).
 - `src/worker.ts`: Worker y Durable Object `Partida` (uno por partida, WebSockets con hibernación, alarmas para pistas y avances por tiempo).
-- `src/cliente/`: web del jugador y panel de GM en TypeScript sin frameworks; se empaqueta en `public/js` y nunca importa `content/`.
-- Rutas: `/p/<partida>` elegir nombre, `/p/<partida>/<puesto>` jugador, `GET /api/partidas/<partida>` nombres de los puestos, `/gm` y `/gm/<partida>` panel, `POST /api/partidas` crear partida, `/api/partidas/<partida>/ws` WebSocket.
+- `src/cliente/`: web del jugador y panel de GM en TypeScript sin frameworks; se empaqueta en `public/agi/js` y nunca importa `content/`.
+- Todo cuelga del prefijo `/agi` (`src/base.ts`), también en local; los estáticos están en `public/agi/`. Fuera de `/agi` el Worker no sirve nada (en local, `/` redirige a `/agi`).
+- Rutas, bajo `/agi`: `/p/<partida>` elegir nombre, `/p/<partida>/<puesto>` jugador, `GET /api/partidas/<partida>` nombres de los puestos, `/gm` y `/gm/<partida>` panel, `POST /api/partidas` crear partida, `/api/partidas/<partida>/ws` WebSocket.
 - Fases: narrativa (avanza cuando pulsan los 8 o el GM), pruebas (avanza sola al resolverse todas), votación y final. Una fase puede avanzar sola tras N segundos (el giro, a los 25 s) y tener cuenta atrás (el apagón, 3:00 desde que empieza).
 - El servidor manda a cada puesto solo su vista: sus documentos, los textos de la fase actual y los mensajes dirigidos a él. Los documentos cerrados con una herramienta no viajan hasta que se abren. El CSS y el JS del cliente no contienen nombres de fases ni textos del guion.
 - Pendiente para el paso 3: visuales (rueda de codones, banderas, jarrones), navaja que se monta, negro de 3 s y licencia de navegante del final.

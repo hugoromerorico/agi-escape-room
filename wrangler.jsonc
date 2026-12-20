@@ -3,14 +3,24 @@
   "name": "desconexion",
   "main": "src/worker.ts",
   "compatibility_date": "2025-12-01",
+  "observability": { "enabled": true },
+  // Los estáticos viven en public/agi, así que se sirven ya bajo /agi.
+  // drop-trailing-slash: /agi/gm sirve gm.html y /agi/ redirige a /agi.
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": true
+    "run_worker_first": true,
+    "html_handling": "drop-trailing-slash"
   },
+  // Igual que los productos de micros: el juego es dueño de /agi en el dominio compartido.
+  // Las rutas más específicas ganan al dominio propio del hub (cherrykite.com).
+  "routes": [
+    { "pattern": "cherrykite.com/agi", "zone_name": "cherrykite.com" },
+    { "pattern": "cherrykite.com/agi/*", "zone_name": "cherrykite.com" }
+  ],
   "durable_objects": {
     "bindings": [{ "name": "PARTIDA", "class_name": "Partida" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Partida"] }]
-  // GM_CLAVE: secreto. En local, en .dev.vars; en Cloudflare, `npx wrangler secret put GM_CLAVE`.
+  // GM_CLAVE: secreto. En local, en .dev.vars; en Cloudflare, `task secreto`.
 }

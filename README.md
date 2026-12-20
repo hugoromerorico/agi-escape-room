@@ -25,7 +25,7 @@ Cloudflare Workers + Durable Objects (estado de cada partida y WebSockets), web 
 | `src/motor/` | Lógica de la partida y vistas filtradas por puesto |
 | `src/worker.ts` | Worker y Durable Object de cada partida |
 | `src/cliente/` | Web del jugador y panel de game master |
-| `public/` | HTML y CSS estáticos |
+| `public/agi/` | HTML y CSS estáticos (se sirven bajo `/agi`) |
 | `test/` | Tests de la lógica de partida |
 
 ## Uso
@@ -33,10 +33,24 @@ Cloudflare Workers + Durable Objects (estado de cada partida y WebSockets), web 
 ```sh
 npm install
 cp .dev.vars.example .dev.vars   # elige la clave de GM
-npm run dev                      # http://localhost:8787/gm
-npm test
+npm run dev                      # http://localhost:8787/agi/gm
+npm run check                    # tipos y tests
 ```
 
-En el panel (`/gm`) se crea una partida y sale una URL para todos: cada uno la abre y elige su nombre. «Modo ensayo» muestra los 8 móviles a la vez.
+En el panel (`/agi/gm`) se crea una partida y sale una URL para todos: cada uno la abre y elige su nombre. «Modo ensayo» muestra los 8 móviles a la vez.
 
-Despliegue: `npx wrangler secret put GM_CLAVE` una vez y después `npm run deploy`.
+## Despliegue
+
+Se publica en `https://cherrykite.com/agi`, igual que los productos de `micros`: las rutas `cherrykite.com/agi` y `cherrykite.com/agi/*` están en `wrangler.jsonc` y ganan al hub, que es dueño del resto del dominio. Se despliega desde el ordenador, sin CI.
+
+Con [Task](https://taskfile.dev) (`brew install go-task`), como en micros:
+
+```sh
+task install                     # dependencias
+task login                       # una vez, con la cuenta de Cloudflare de cherrykite.com
+task secreto                     # una vez: guarda GM_CLAVE en Cloudflare
+task deploy                      # tipos, tests, cliente y wrangler deploy
+task logs                        # registros en directo
+```
+
+Panel: `https://cherrykite.com/agi/gm`.

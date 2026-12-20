@@ -2,10 +2,11 @@
 
 import type { AccionGM } from "../motor/tipos";
 import type { VistaGM } from "../motor/vistas";
+import { BASE } from "../base";
 import { conectar, el, hora, mmss, type Conexion } from "./comun";
 
 const raiz = document.getElementById("app")!;
-const idPartida = location.pathname.split("/")[2] ?? "";
+const idPartida = location.pathname.slice(BASE.length).split("/")[2] ?? "";
 let clave = localStorage.getItem("gm:clave") ?? "";
 let vista: VistaGM | null = null;
 let conexion: Conexion | null = null;
@@ -47,14 +48,14 @@ function pintarInicio() {
           onclick: async () => {
             clave = inputClave.value.trim();
             localStorage.setItem("gm:clave", clave);
-            const r = await fetch("/api/partidas", { method: "POST", headers: { authorization: `Bearer ${clave}` } });
+            const r = await fetch(`${BASE}/api/partidas`, { method: "POST", headers: { authorization: `Bearer ${clave}` } });
             if (!r.ok) {
               error.textContent = r.status === 401 ? "Clave incorrecta." : `Error ${r.status}`;
               return;
             }
             const { id } = (await r.json()) as { id: string };
             localStorage.setItem("gm:partidas", JSON.stringify([id, ...recientes()].slice(0, 10)));
-            location.href = `/gm/${id}`;
+            location.href = `${BASE}/gm/${id}`;
           },
         },
         "Nueva partida",
@@ -67,14 +68,14 @@ function pintarInicio() {
             ev.preventDefault();
             clave = inputClave.value.trim();
             localStorage.setItem("gm:clave", clave);
-            if (inputId.value.trim()) location.href = `/gm/${inputId.value.trim().toLowerCase()}`;
+            if (inputId.value.trim()) location.href = `${BASE}/gm/${inputId.value.trim().toLowerCase()}`;
           },
         },
         inputId,
         el("button", { type: "submit" }, "Abrir"),
       ),
       error,
-      recientes().length ? el("div", {}, el("h2", {}, "Recientes"), el("ul", {}, recientes().map((id) => el("li", {}, el("a", { href: `/gm/${id}` }, id))))) : null,
+      recientes().length ? el("div", {}, el("h2", {}, "Recientes"), el("ul", {}, recientes().map((id) => el("li", {}, el("a", { href: `${BASE}/gm/${id}` }, id))))) : null,
     ),
   );
 }
@@ -94,7 +95,7 @@ function nombre(id: string | null) {
 }
 
 function enlace(puesto: string): string {
-  return `${location.origin}/p/${idPartida}/${puesto}`;
+  return `${location.origin}${BASE}/p/${idPartida}/${puesto}`;
 }
 
 function seccion(titulo: string, ...hijos: Parameters<typeof el>[2][]) {
@@ -138,7 +139,7 @@ function pintarPanel() {
   );
 
   // Puestos
-  const compartido = `${location.origin}/p/${idPartida}`;
+  const compartido = `${location.origin}${BASE}/p/${idPartida}`;
   const puestos = seccion(
     "Puestos",
     el(
@@ -342,11 +343,11 @@ if (!idPartida || !clave) {
       { class: "inicio" },
       el("p", { class: "tenue" }, `Conectando con la partida ${idPartida}…`),
       el("p", { class: "tenue" }, "Si no conecta, la clave o el código no son correctos."),
-      el("button", { class: "secundario", onclick: () => { localStorage.removeItem("gm:clave"); location.href = "/gm"; } }, "Cambiar clave"),
+      el("button", { class: "secundario", onclick: () => { localStorage.removeItem("gm:clave"); location.href = `${BASE}/gm`; } }, "Cambiar clave"),
     ),
   );
   conexion = conectar(
-    `/api/partidas/${idPartida}/ws?clave=${encodeURIComponent(clave)}`,
+    `${BASE}/api/partidas/${idPartida}/ws?clave=${encodeURIComponent(clave)}`,
     (datos) => {
       if (datos.t === "gm") {
         vista = datos;

@@ -1,11 +1,12 @@
 // Web móvil de cada puesto. Solo pinta la vista que manda el servidor.
 
 import type { DocumentoVista, VistaJugador } from "../motor/vistas";
+import { BASE } from "../base";
 import { conectar, el, hora, mmss, type Conexion } from "./comun";
 
 type Pestana = "ahora" | "ficha" | "kit" | "mensajes";
 
-const [, , idPartida, puestoElegido] = location.pathname.split("/");
+const [, , idPartida, puestoElegido] = location.pathname.slice(BASE.length).split("/");
 const raiz = document.getElementById("app")!;
 
 let vista: VistaJugador | null = null;
@@ -21,7 +22,7 @@ let conexion: Conexion;
 
 function jugar() {
   conexion = conectar(
-  `/api/partidas/${idPartida}/ws?puesto=${encodeURIComponent(puestoElegido)}`,
+  `${BASE}/api/partidas/${idPartida}/ws?puesto=${encodeURIComponent(puestoElegido)}`,
   (datos) => {
     if (datos.t === "estado") {
       const nuevos = datos.mensajes.filter((m: { id: number }) => m.id > ultimoMensajeAvisado);
@@ -262,7 +263,7 @@ function pintarFicha(): HTMLElement {
     vista!.archivo.length
       ? el("div", { class: "archivo" }, el("h2", {}, "Archivo"), vista!.archivo.map((a) => el("details", {}, el("summary", {}, a.titulo), a.documentos.map(documento))))
       : null,
-    el("p", { class: "centro" }, el("a", { class: "tenue", href: `/p/${idPartida}` }, "¿No eres tú? Cambiar de nombre")),
+    el("p", { class: "centro" }, el("a", { class: "tenue", href: `${BASE}/p/${idPartida}` }, "¿No eres tú? Cambiar de nombre")),
   );
 }
 
@@ -368,7 +369,7 @@ async function elegir() {
   document.getElementById("pestanas")!.hidden = true;
   const cab = document.getElementById("cabecera")!;
   cab.replaceChildren(el("span", { class: "marca" }, "Desconexión"));
-  const r = await fetch(`/api/partidas/${idPartida}`).catch(() => null);
+  const r = await fetch(`${BASE}/api/partidas/${idPartida}`).catch(() => null);
   if (!r?.ok) {
     raiz.replaceChildren(el("div", { class: "espera" }, el("p", {}, "No encuentro esta partida. Revisa el enlace.")));
     return;
@@ -386,7 +387,7 @@ async function elegir() {
           "a",
           {
             class: `quien ${p.id === anterior ? "anterior" : ""}`,
-            href: `/p/${idPartida}/${p.id}`,
+            href: `${BASE}/p/${idPartida}/${p.id}`,
             onclick: () => localStorage.setItem(`puesto:${idPartida}`, p.id),
           },
           el("span", {}, p.nombre),
