@@ -5,7 +5,10 @@
   "scripts": {
     "build:cliente": "node scripts/build-cliente.mjs",
     "dev": "npm run build:cliente && wrangler dev",
-    "deploy": "npm run build:cliente && wrangler deploy",
+    "check": "npm run typecheck && npm test",
+    "deploy": "npm run check && npm run build:cliente && wrangler deploy",
+    "secreto": "wrangler secret put GM_CLAVE",
+    "logs": "wrangler tail",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p src/cliente"
   },
