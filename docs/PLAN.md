@@ -13,6 +13,5 @@ Cada paso se trabaja en un hilo propio. Al terminar un paso, actualiza su estado
 
 - Qué dominio usar.
 - Fecha de la partida.
-- Anécdotas y datos personales de cada jugador (ver `PLAYERS.md` y los huecos [ANÉCDOTA] de `GUION.md`).
-- Nombre completo de Kike para aceptarlo como respuesta.
+- Opcional: matices y bromas internas para las fichas (ver `GUION.md` §10).
 - Probar P1-P4 con un prototipo en papel (`GUION.md` §9).

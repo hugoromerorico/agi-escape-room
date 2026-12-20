@@ -24,12 +24,12 @@ Pilares de diseño (filtro para cada prueba): **colaboración asimétrica**, **f
 
 ## 3. Historia
 
-- Premisa: una IA ha tomado el control de las redes. La resistencia escondió un kit y una transmisión partida en trozos. Al empezar no se dice para quién es el kit.
-- Misterio central: en el acto 2 descubren que el kit es para alguien que debe llegar por mar a una isla sin red; en el acto 3, que es Kike. La palabra "navegante" no aparece hasta el giro.
+- Premisa: una IA ha tomado el control de las redes. La resistencia escondió las piezas de un kit. Al empezar no se dice para quién es.
+- Misterio central: en el acto 2 descubren un barco y una isla sin red a la que "solo el navegante llegará"; en el acto 3 votan quién de ellos es el navegante. La palabra "navegante" no aparece hasta el final del acto 2.
 - La IA se llama **OMNIA**. El interruptor está en el **Faro de Isla Muda**, sin cobertura.
-- Asistente guía: **VERA** ("verdadera"). Ningún nombre ni texto la relaciona directamente con OMNIA. Giro: al recibir la transmisión, VERA la deletrea (K-I-K-E) y se revela como OMNIA. Entra "el farero" (la resistencia real) y los jugadores la apagan con la palabra **MARCOS**, el único de la sala del que la IA no tiene datos.
+- Asistente guía: **VERA** ("verdadera"). Ningún nombre ni texto la relaciona directamente con OMNIA. Giro: al cerrarse la votación con Kike, VERA se revela como OMNIA: el voto era lo único que no sabía. Entra "el farero" (la resistencia real) y los jugadores la apagan con la palabra **MARCOS**, el único de la sala del que la IA no tiene datos.
 - Cadena secreta del giro: cada puesto salvo Kike recibe una señal ambigua de que VERA no es de fiar (ver `GUION.md` §8).
-- Identidad: transmisión que se reúne por trozos (`KILO · INDIA · KILO · ECHO`). No se dice que es alfabeto de radio.
+- Identidad: **votación** en todos los móviles (los 8 puestos votan; mayoría de 5). Si la mayoría es otra persona, VERA responde con una frase guionizada y se repite.
 - Marcos (bebé de 3 meses) puede aparecer como referencia o easter egg.
 - Estructura: prólogo (2 min), acto 1 con P1 y P2 en paralelo (8 min), acto 2 con P3 y P4 en paralelo (9 min), acto 3 con P5 para todos (6 min), final (3 min). Equipos de 4 que se mezclan entre actos.
 
@@ -40,7 +40,7 @@ Pilares de diseño (filtro para cada prueba): **colaboración asimétrica**, **f
   - una habilidad propia ligada a su profesión, necesaria en al menos una prueba.
 - Habilidad = texto de ayuda siempre visible en su pantalla; información secreta = documentos por acto.
 - La ficha de Kike no puede delatar que es el navegante: misma longitud que las demás, sin señal del giro ni nada de navegación.
-- Ningún texto anterior al giro menciona navegar ni al navegante.
+- Ningún texto antes del final del acto 2 menciona navegar ni al navegante, y ninguno dice quién es.
 - Puesto Belén + Alexander: información que se puede leer y retomar, sin tiempos de reacción.
 
 ## 5. Pruebas
@@ -52,6 +52,7 @@ Pilares de diseño (filtro para cada prueba): **colaboración asimétrica**, **f
 - Respuestas normalizadas en el servidor (sin mayúsculas, tildes ni espacios); algunas tienen respuestas trampa con texto propio.
 - Pistas automáticas a los 3, 5 y 7 minutos, o enviadas por el GM.
 - **Llaves del kit:** algunos pasos exigen usar una herramienta del inventario (botón "usar") para mostrar un documento.
+- **Votación:** P5a muestra la lista de presentes en cada móvil; el servidor cuenta los votos y solo muestra el resultado cuando han votado todos.
 - **Pulsación simultánea:** el cierre de P5 exige que los 8 puestos pulsen en una ventana de 5 segundos.
 - **Elementos por puesto:** traducción automática que omite una frase (Belén + Alexander), letra pequeña legible solo para Guille, color exacto de los logos visible solo para Elba, Morse por parpadeo y vibración para Kike.
 - Si un equipo termina antes, se le invita a ayudar al otro.
@@ -68,7 +69,7 @@ hoja grande, hoja pequeña, sacacorchos, punzón perforador y punzón de costura
 
 ## 7. Final
 
-- Revelación en todos los móviles a la vez: el navegante es Kike (lo deletrea OMNIA al recibir la transmisión).
+- Revelación en todos los móviles a la vez: el navegante es Kike (lo eligen ellos al votar).
 - Transición al mundo real: Hugo le da la navaja física.
 - Al cortar el cable: negro, "OMNIA desconectada", aparece la anilla y la navaja se completa.
 - Pantalla final igual para todos: navaja montada y licencia de navegante a nombre de Kike, con el resto como tripulación.

@@ -24,3 +24,6 @@
 | 2026-12-20 | Asistente = VERA, sin anagrama ni relación directa de nombre con OMNIA | Hugo: NAOMI/OMNIA era demasiado evidente |
 | 2026-12-20 | No se habla del navegante ni de navegar antes del giro; el kit empieza sin destinatario | Hugo: sus amigos lo adivinarían |
 | 2026-12-20 | Final sin coreografía: Hugo le da la navaja a Kike de forma natural | Petición de Hugo |
+| 2026-12-20 | El navegante se identifica por votación entre los jugadores; se elimina la transmisión Kilo India Kilo Echo | Hugo: menos forzado; la pista es solo "navegante" |
+| 2026-12-20 | Sin anécdotas por ahora; Hugo puede añadir matices en las iteraciones finales | Decisión de Hugo |
+| 2026-12-20 | Guille y Adriana custodian una sola herramienta | Aprobado por Hugo |

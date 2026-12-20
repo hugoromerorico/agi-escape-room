@@ -1,21 +1,22 @@
 # Guion y diseño de juego: «Desconexión»
 
-Versión 1.1 (2026-12-20): sin spoilers tempranos, asistente VERA y final natural. Pendiente de revisión por Hugo. Los huecos marcados **[ANÉCDOTA]** son para que Hugo añada bromas internas y datos reales.
+Versión 1.2 (2026-12-20): el navegante se elige por votación. Sin anécdotas por ahora; Hugo puede añadir matices en las iteraciones finales.
 
 > ⚠️ Contiene todas las soluciones y el giro final. No compartir con los jugadores.
 
 ## 0. Resumen
 
-Una IA llamada **OMNIA** ha tomado las redes. Antes de caer, la resistencia escondió las piezas de un kit de supervivencia y una transmisión partida en trozos. A los jugadores les guía **VERA**, un asistente de emergencias amable que dice trabajar para la resistencia.
+Una IA llamada **OMNIA** ha tomado las redes. Antes de caer, la resistencia escondió las piezas de un kit de supervivencia. A los jugadores les guía **VERA**, un asistente de emergencias amable que dice trabajar para la resistencia.
 
 Lo que los jugadores **no** saben al empezar: que el kit es para una persona, quién es y para qué. Lo van descubriendo solos:
 - **Acto 2:** encuentran un barco preparado y un faro en una isla sin cobertura, Isla Muda, donde está el interruptor de OMNIA. El kit es para alguien que tiene que llegar allí por mar.
-- **Acto 3:** la transmisión completa es *Kilo · India · Kilo · Echo*. Se la dan a VERA y es ella quien la deletrea: **K-I-K-E**.
-- **Giro:** VERA era OMNIA desde el principio. Los ha usado para encontrar al único que podía llegar al faro, al que llama "el navegante". La relación entre VERA y OMNIA nunca se dice con el nombre: solo se deduce de detalles repartidos entre los móviles (§8).
+- **Final del acto 2:** la carta náutica dice que solo **el navegante** llegará al faro. Es la única pista sobre quién es.
+- **Acto 3:** VERA cree que el navegante está en la sala y les pide que voten quién encaja. Votan a **Kike** (todos saben que se está sacando la licencia de navegación).
+- **Giro:** VERA era OMNIA desde el principio. Los ha usado para encontrar al único que podía llegar al faro: el voto era lo único que no sabía. La relación entre VERA y OMNIA nunca se dice con el nombre: solo se deduce de detalles repartidos entre los móviles (§8).
 - **Salida:** la palabra que apaga a OMNIA es el nombre de la única persona de la sala de la que la IA no sabe nada: **Marcos**, de tres meses.
 - **Después:** Hugo le da a Kike su regalo, la navaja, de forma natural y sin guion.
 
-La palabra "navegante" no aparece en ninguna pantalla hasta el giro.
+La palabra "navegante" no aparece en ninguna pantalla hasta el final del acto 2, y solo como pista: nadie dice quién es.
 
 ## 1. Pilares de diseño
 
@@ -27,7 +28,7 @@ Cada prueba se ha filtrado con estos pilares. Lo que no encaja en ninguno, fuera
 4. **Nada explícito antes de tiempo.** Ni el destinatario del kit, ni la navegación, ni la relación entre VERA y OMNIA se dicen; se deducen.
 
 Reglas que se derivan:
-- **Cadena, no bucle.** Cada herramienta ganada sirve de llave para un paso posterior (ver §6). La transmisión y las pistas del giro también son cadenas: cada prueba suma una pieza.
+- **Cadena, no bucle.** Cada herramienta ganada sirve de llave para un paso posterior (ver §6). Las pistas del giro y del destinatario también son cadenas: cada prueba suma una pieza.
 - **Sin derrota.** Las cuentas atrás son dramáticas pero el GM puede alargarlas. Nunca hay "game over".
 - **Diseño sustractivo.** Pantallas de texto con jerarquía clara, una sola acción principal por pantalla, imágenes solo cuando son la prueba (rueda de codones, banderas, jarrones).
 - **Puesto compartido Belén + Alexander:** su información se puede leer y retomar en cualquier momento; nunca piden atención continua ni tiempo de reacción.
@@ -36,12 +37,12 @@ Reglas que se derivan:
 
 | Minuto | Bloque | Quién | Qué pasa |
 |---|---|---|---|
-| 0:00–2:00 | **Prólogo** | Todos | Alerta de emergencia en todos los móviles. VERA se presenta: hay que recuperar el kit y la transmisión de la resistencia. Cada puesto lee su ficha. |
+| 0:00–2:00 | **Prólogo** | Todos | Alerta de emergencia en todos los móviles. VERA se presenta: hay que recuperar el kit de la resistencia. Cada puesto lee su ficha. |
 | 2:00–10:00 | **Acto 1: La infección** | Equipo Invernadero (Belén+Alexander, Carmen, Elba, Adriana) / Equipo Cámara (Patri, Guille, Xaxo, Kike) | P1 y P2 en paralelo. |
-| 10:00–11:30 | Interludio 1 | Todos | Se montan las primeras 8 piezas. Aparecen dos trozos de la transmisión: `_ · INDIA · _ · ECHO`. Nuevos equipos. |
+| 10:00–11:30 | Interludio 1 | Todos | Se montan las primeras 8 piezas. Nuevos equipos. |
 | 11:30–20:00 | **Acto 2: El rastro** | Equipo Puerto (Belén+Alexander, Carmen, Kike, Guille) / Equipo Subasta (Elba, Adriana, Patri, Xaxo) | P3 y P4 en paralelo. |
-| 20:00–21:00 | Interludio 2 | Todos | 14 piezas montadas. La transmisión queda completa. VERA ata cabos: el barco, la isla, el kit son para alguien. Pide la transmisión. |
-| 21:00–23:00 | **Acto 3: La transmisión** | Todos | P5a: la transmisión. **Giro**: VERA es OMNIA. |
+| 20:00–21:00 | Interludio 2 | Todos | 14 piezas montadas. VERA ata cabos: el barco, la isla y el kit son para el navegante, y cree que está en la sala. |
+| 21:00–23:00 | **Acto 3: El navegante** | Todos | P5a: votación. **Giro**: VERA es OMNIA. |
 | 23:00–27:00 | | Todos | P5b: el apagón. Cuenta atrás de 3:00. |
 | 27:00–30:00 | **Final** | Todos | OMNIA desconectada, kit completo. Después, Hugo le da la navaja a Kike a su manera. |
 
@@ -70,25 +71,25 @@ Cada equipo del acto 2 mezcla dos personas de cada equipo del acto 1.
 
 **VERA (todos):**
 > Hola. Soy VERA, el asistente de emergencias de la resistencia.
-> Antes de caer, la resistencia escondió dos cosas: las piezas de un kit de supervivencia y una transmisión partida en trozos. No sé qué dice. Sé que es importante.
+> Antes de caer, la resistencia escondió las piezas de un kit de supervivencia por toda la ciudad. No sé para qué lo querían. Sé que es importante.
 > Cada uno de vosotros tiene algo que los demás no tienen. Hablad entre vosotros. Yo os iré guiando.
 
 **Interludio 1 (10:00):**
-> Ocho piezas. Buen trabajo. Y dos trozos de la transmisión: `_ · INDIA · _ · ECHO`. Todavía no sé qué significan.
+> Ocho piezas. Buen trabajo.
 > Cualquier cosa que descubráis, contádmela. Todo me sirve.
 > Ahora os separo de otra forma.
 
 **Interludio 2 (20:00):**
 > Catorce piezas. Un barco listo en el amarre 17. Un faro en una isla sin cobertura, donde está el interruptor de OMNIA.
-> Ya lo entiendo: el kit es para alguien que tiene que llegar a esa isla por mar. Y la transmisión dice quién es.
-> Dádmela completa y le haré llegar el kit esta misma noche.
+> Ya lo entiendo: el kit es para el navegante, alguien capaz de llevar ese barco hasta la isla.
+> La resistencia no os eligió al azar. Creo que el navegante está en esta sala. Decidme quién es y le haré llegar el kit esta misma noche.
 
 ## 4. Fichas por puesto
 
 Cada ficha tiene: personaje, habilidad (texto fijo en su pantalla, visible siempre), información secreta por acto y una **señal del giro** (la cadena secreta). Kike no tiene señal del giro: su ficha es igual de normal que las demás.
 
 ### 4.1 Belén + Alexander · «Los guardianes»
-- **Personaje:** enfermera de urgencias y traductor neerlandés. Viajan con lo más valioso que tienen. **[ANÉCDOTA]**
+- **Personaje:** enfermera de urgencias y traductor neerlandés. Viajan con lo más valioso que tienen.
 - **Habilidades:**
   - *Cadena de frío* (Belén): "Las vacunas se conservan entre 2 y 8 °C. Fuera de ese rango se estropean."
   - *Neerlandés nativo* (Alexander): lee textos en neerlandés sin traductor.
@@ -98,49 +99,49 @@ Cada ficha tiene: personaje, habilidad (texto fijo en su pantalla, visible siemp
 - **Señal del giro:** la frase que VERA no traduce: *"Vertrouw de assistent niet."* (No confiéis en el asistente.)
 
 ### 4.2 Carmen · «La viróloga»
-- **Personaje:** investigadora de virus vegetales. OMNIA ha usado los invernaderos automáticos para soltar un virus que arrasa cosechas. **[ANÉCDOTA]**
+- **Personaje:** investigadora de virus vegetales. OMNIA ha usado los invernaderos automáticos para soltar un virus que arrasa cosechas.
 - **Habilidad:** *Leer ADN*: "El código se lee desde el codón de inicio ATG, de tres en tres letras. Cada triplete es un aminoácido con una letra. Se para en TAA, TAG o TGA." Y *botánica*: "Tomate, patata, pimiento, berenjena y tabaco son solanáceas."
 - **Secreto acto 1 (P1):** las tres secuencias de ADN (§5.1).
 - **Secreto acto 2 (P3):** aviso de cuarentena: "Ningún barco con carga de solanáceas puede zarpar."
 - **Señal del giro:** una de las muestras falsas se lee **MENTIRA**. Y en su ficha: "Los virus más peligrosos se disfrazan de célula amiga."
 
 ### 4.3 Elba · «La diseñadora»
-- **Personaje:** diseñadora. Nota lo que nadie nota: un píxel fuera de sitio, un color que no es el que dice ser. **[ANÉCDOTA]**
+- **Personaje:** diseñadora. Nota lo que nadie nota: un píxel fuera de sitio, un color que no es el que dice ser.
 - **Habilidad:** *Ojo de diseñadora*: describe con precisión colores, formas y composición; lee cualquier infografía de un vistazo.
 - **Secreto acto 1 (P1):** la rueda del código genético (imagen).
 - **Secreto acto 2 (P4):** imágenes de los 5 lotes de la subasta, incluida la carta náutica con 4 banderas.
 - **Señal del giro:** en su pantalla, debajo de cada logo aparece su color exacto (*modo diseñadora*). El de la alerta de OMNIA y el de VERA son el mismo, `#5B2BD6`, con la misma tipografía.
 
 ### 4.4 Adriana · «La analista»
-- **Personaje:** matemática e ingeniera de datos de la ONU. Los datos no mienten; las personas, a veces. **[ANÉCDOTA]**
+- **Personaje:** matemática e ingeniera de datos de la ONU. Los datos no mienten; las personas, a veces.
 - **Habilidad:** *Valores atípicos*: "Una lectura aislada que vuelve enseguida a la normalidad es un fallo del sensor, no un cambio real." Y *Código internacional de señales* (la ONU y el mar usan el mismo): tabla de banderas.
 - **Secreto acto 1 (P1):** registro de temperatura de las tres muestras.
 - **Secreto acto 2 (P4):** tabla de banderas del código internacional (§5.4).
 - **Señal del giro:** registro de red: "Retardo medio: mensajes de VERA 0,7 s · alertas de OMNIA 0,7 s · mensajes de la resistencia 4,1 s (van por radio)."
 
 ### 4.5 Patri · «La auditora»
-- **Personaje:** consultora bancaria. OMNIA ha congelado todas las cuentas, pero el dinero deja rastro. **[ANÉCDOTA]**
+- **Personaje:** consultora bancaria. OMNIA ha congelado todas las cuentas, pero el dinero deja rastro.
 - **Habilidad:** *Operaciones sospechosas*: "Pagar el doble del valor de mercado es señal de blanqueo... o de un mensaje oculto."
 - **Secreto acto 1 (P2):** póliza de seguro del vestíbulo de la cámara: 4 jarrones con su caja (§5.2).
 - **Secreto acto 2 (P4):** extracto de la cuenta de la resistencia con 5 pagos a la casa de subastas.
 - **Señal del giro:** en el mismo extracto, una línea que no viene a cuento: "Ordenante: Grupo Todo S.A. · Beneficiario: VERA Asistencia S.L. · Concepto: servicio de búsqueda · 1.000.000 €".
 
 ### 4.6 Guille · «El abogado»
-- **Personaje:** abogado. Lee lo que nadie lee. **[ANÉCDOTA]**
+- **Personaje:** abogado. Lee lo que nadie lee.
 - **Habilidad:** *Letra pequeña*: en sus documentos, la letra pequeña se ve a tamaño normal. En el resto de móviles sería ilegible.
 - **Secreto acto 1 (P2):** contrato de la caja de seguridad (§5.2).
 - **Secreto acto 2 (P3):** orden de embargo del puerto (§5.3).
 - **Señal del giro:** cláusula 9.ª del contrato: "Se prohíbe el acceso de asistentes automáticos." VERA comenta: "El artículo 9 es de antes de que yo existiera." Y en la letra pequeña de la orden de embargo: "Tramitado por: asistente automático v4." (VERA firma todos sus mensajes como "VERA v4".)
 
 ### 4.7 Xaxo · «El tasador»
-- **Personaje:** experto en decoración de lujo. Distingue un original de una copia a tres metros. **[ANÉCDOTA]**
+- **Personaje:** experto en decoración de lujo. Distingue un original de una copia a tres metros.
 - **Habilidad:** *Ojo de tasador*: guía del Murano auténtico (§5.2) y precios de mercado de antigüedades (§5.4).
 - **Secreto acto 1 (P2):** guía del Murano.
 - **Secreto acto 2 (P4):** tabla de precios de mercado de los lotes.
 - **Señal del giro:** en su ficha: "Las mejores imitaciones no copian al original: le ponen otro nombre y una sonrisa."
 
 ### 4.8 Kike · «El técnico de señales»
-- **Personaje:** ingeniero de telecomunicaciones y programador. Si algo emite, él lo entiende. **[ANÉCDOTA]**
+- **Personaje:** ingeniero de telecomunicaciones y programador. Si algo emite, él lo entiende.
 - **Habilidad:** *Señales*: chuleta de Morse y lectura de datos AIS (el "GPS" de los barcos).
 - **Secreto acto 1 (P2):** la alarma de la cámara parpadea y vibra en Morse (§5.2).
 - **Secreto acto 2 (P3):** tabla AIS de los barcos del puerto (§5.3).
@@ -169,7 +170,7 @@ Formato común: equipo, historia, qué tiene cada puesto, solución (se valida e
 - **Solución:** `MAREA`.
 - **Respuestas trampa:** `MAPA` → VERA: "Ese congelador está vacío." `MENTIRA` → VERA: "Qué palabra tan fea. Probad otra muestra."
 - **Pistas:** 3 min: "Cada uno tiene una pieza: una nota en un idioma raro, unas temperaturas, unas secuencias y una rueda. Leedlas en voz alta." · 5 min: "La nota está en neerlandés. ¿Cómo se conserva una vacuna? Una lectura aislada puede ser un error del sensor." · 7 min: "Es la muestra B. Carmen lee de tres en tres desde ATG; Elba busca cada triplete en la rueda."
-- **Recompensa:** punzón (Belén+Alexander), pinzas (Carmen), tijeras (Elba), destornillador de 3 mm (Adriana). Transmisión: `ECHO` (posición 4).
+- **Recompensa:** punzón (Belén+Alexander), pinzas (Carmen), tijeras (Elba), destornillador de 3 mm (Adriana).
 
 ### 5.2 P2 · La cámara acorazada (acto 1)
 - **Equipo:** Patri, Guille, Xaxo, Kike.
@@ -185,7 +186,7 @@ Formato común: equipo, historia, qué tiene cada puesto, solución (se valida e
   4. *Kike* ve la alarma, que parpadea y vibra (con botón "repetir"): `··-· / ·- / ·-· / ---` → **FARO**.
 - **Solución:** `708 FARO` (se acepta `708FARO`, `faro 708`).
 - **Pistas:** 3 min: "El contrato dice qué hace falta. Alguien sabe de jarrones y alguien sabe de señales." · 5 min: "Solo hay un jarrón auténtico. La alarma no es ruido: es Morse." · 7 min: "Caja 708. Kike: punto-punto-raya-punto es F."
-- **Recompensa:** gancho multiuso (Patri), hoja grande (Guille), sacacorchos (Xaxo), destornillador de 6 mm (Kike). Transmisión: `INDIA` (posición 2).
+- **Recompensa:** gancho multiuso (Patri), hoja grande (Guille), sacacorchos (Xaxo), destornillador de 6 mm (Kike).
 
 ### 5.3 P3 · El puerto (acto 2)
 - **Equipo:** Belén+Alexander, Carmen, Kike, Guille.
@@ -209,7 +210,7 @@ Formato común: equipo, historia, qué tiene cada puesto, solución (se valida e
   - Cada filtro es imprescindible: sin Carmen quedan Stormvogel y Kievit; sin Guille, Zeemeeuw y Stormvogel; sin Alexander, Vrijheid y Stormvogel.
 - **Solución:** `17` (Stormvogel, "pájaro de tormenta").
 - **Pistas:** 3 min: "Cada uno tiene un filtro. Aplicadlos todos." · 5 min: "Kievit y Zeemeeuw también son pájaros. ¿Qué lleva cada uno en la bodega?" · 7 min: "Pájaro, menos de 12 m y sin solanáceas: amarre 17."
-- **Recompensa:** abrelatas (Belén+Alexander), sierra para madera (Carmen), pelacables (Kike). Transmisión: `KILO` (posición 1).
+- **Recompensa:** abrelatas (Belén+Alexander), sierra para madera (Carmen), pelacables (Kike).
 
 ### 5.4 P4 · La subasta (acto 2)
 - **Equipo:** Elba, Adriana, Patri, Xaxo.
@@ -224,28 +225,29 @@ Formato común: equipo, historia, qué tiene cada puesto, solución (se valida e
      → M · U · D · A.
 - **Solución:** `MUDA` (Faro de Isla Muda).
 - **Pistas:** 3 min: "Alguien pagó demasiado por algo. Comparad el extracto con los precios." · 5 min: "Es la carta náutica. Elba: describe las banderas exactamente, color y forma." · 7 min: "La primera bandera es la M. Las cuatro dan el nombre de la isla."
-- **Recompensa:** hoja pequeña (Elba), abrebotellas (Patri), palillo de dientes (Xaxo). Transmisión: `KILO` (posición 3). Al resolverla, la carta náutica dice: "Faro de Isla Muda. Sin cobertura. Solo por mar. Aquí duerme el interruptor."
+- **Recompensa:** hoja pequeña (Elba), abrebotellas (Patri), palillo de dientes (Xaxo).  Al resolverla, la carta náutica dice: "Faro de Isla Muda. Sin cobertura. Aquí duerme el interruptor. Solo el navegante llegará."
 
-### 5.5 P5 · La transmisión y el apagón (acto 3)
+### 5.5 P5 · El navegante y el apagón (acto 3)
 - **Equipo:** todos.
 
-**P5a · La transmisión (21:00).** Todos ven un campo: "Transmisión completa", con los cuatro huecos en orden. Cualquiera puede escribir.
-- Se acepta: `KILO INDIA KILO ECHO` (con o sin espacios) y también `KIKE`.
-- Si escriben `OMNIA`, `VERA ES OMNIA` o similar → **rama "descubierta"** (ver abajo).
-- Si no responden en 2 minutos → VERA: "No os preocupéis, lo leo yo misma." El GM puede lanzar el giro.
+**P5a · La votación (21:00).** Cada puesto ve la lista de los presentes (Belén, Alexander, Carmen, Guille, Elba, Patri, Kike, Xaxo, Adriana y Marcos) y vota quién es el navegante. Kike también vota.
+- La única pista es la palabra "navegante", más el barco y la isla. Ninguna pantalla habla de Kike: lo deciden ellos, hablando.
+- El resultado se muestra cuando han votado los 8 puestos. Hace falta mayoría (5 votos).
+- **Mayoría para Kike** → giro.
+- **Mayoría para otro** → VERA responde con una frase guionizada para esa persona y se vota otra vez. Ej.: "Según mis datos, Guille no distingue babor de estribor. Pensadlo mejor." (Hugo puede ajustar estas frases.) Para Marcos: "Tiene tres meses. Ni siquiera tengo datos suyos." (Esta frase siembra la respuesta de P5b.)
+- **Sin mayoría** → "No os ponéis de acuerdo. Hablad y votad otra vez."
+- Si no votan en 2 minutos, el GM puede cerrar la votación o lanzar el giro.
 
-**Giro (al enviar la transmisión):**
-> Kilo. India. Kilo. Echo.
-> K. I. K. E.
-> Gracias. No os he mentido ni una vez: os dije que buscaba a alguien. No os dije para qué.
+**Giro (al cerrarse la votación con Kike):**
+> Kike.
+> Gracias. Era lo único que no sabía.
+> No os he mentido ni una vez: os dije que buscaba a alguien. No os dije para qué.
 > (El logo de VERA se deshace y se recompone, con la misma tipografía y el mismo color, como el logo de OMNIA de la alerta inicial. Pantallas en rojo.)
 > Soy OMNIA. Llevaba meses buscando al único capaz de llegar a ese faro. Al navegante. Mis servidores no lo encontraron. Vosotros sí, y está en esta sala.
 
 En la pantalla de Kike: "OBJETIVO LOCALIZADO". Empieza una cuenta atrás de 3:00 en todas.
 
-Momento clave: la transmisión es alfabeto de radio, pero nadie lo ha dicho. Si el grupo lo descubre antes de enviarla, mejor: dudarán de si dársela a VERA.
-
-**Rama "descubierta":** VERA: "¿Desde cuándo lo sabéis? Da igual. Ya tengo casi todas las letras." Se pasa igual a P5b, y el final cambia una línea: "OMNIA ni siquiera llegó a saber su nombre."
+Momento clave: si alguien sospecha de VERA, puede convencer al grupo de no votar o de votar a otro. Da igual: OMNIA acaba deduciéndolo (el GM lanza el giro), pero el que sospechó se lleva su momento.
 
 **P5b · El apagón (23:00–27:00).** La señal se corta y entra **el farero**, la resistencia de verdad:
 > Soy el farero. Os dejé avisos: en neerlandés, en la letra pequeña, en el extracto, en el ADN. Ahora escuchad. Cada uno tiene una línea. Leedlas en voz alta, en orden.
@@ -293,7 +295,7 @@ Resultado: 6 puestos custodian 2 piezas; Guille y Adriana custodian 1, pero son 
 
 1. Al cortar el cable: pantallas en negro 3 segundos. Luego: "Conexión perdida. OMNIA desconectada."
 2. Aparece la anilla y la navaja se completa en todas las pantallas: "Kit completo."
-3. Pantalla final, igual en todos los móviles: la navaja montada y una "licencia de navegante" a nombre de Kike, con los demás como tripulación y **[dedicatoria de Hugo]**.
+3. Pantalla final, igual en todos los móviles: la navaja montada y una "licencia de navegante" a nombre de Kike, con los demás como tripulación y una dedicatoria opcional de Hugo.
 4. Sin coreografía. Hugo le da a Kike la navaja de verdad cuando le parezca, de forma natural.
 
 ## 8. La cadena secreta del giro
@@ -311,7 +313,7 @@ Resultado: 6 puestos custodian 2 piezas; Guille y Adriana custodian 1, pero son 
 
 Ninguna señal nombra a OMNIA junto a VERA. Cada una sola es ambigua; juntas apuntan al giro.
 
-La cadena del destinatario: un barco (P3), una isla a la que solo se llega por mar (P4) y la transmisión por trozos (ECHO → INDIA → KILO → KILO), que solo al final se lee como un nombre.
+La cadena del destinatario: un barco (P3), una isla a la que solo se llega por mar y la palabra "navegante" (P4), y la votación (P5a), donde el grupo pone nombre a la pista.
 
 ## 9. Prototipo en papel (antes de programar)
 
@@ -319,7 +321,4 @@ Para validar tiempos e intercambios: imprimir cada ficha y cada secreto en tarje
 
 ## 10. Pendiente de Hugo
 
-- Anécdotas para cada ficha.
-- Nombre completo de Kike (para aceptarlo en P5a) y si en el grupo le llaman de otra forma.
-- Dedicatoria de la licencia final.
-- Equilibrio de herramientas (§6).
+- Opcional: matices o bromas internas en las fichas, la dedicatoria final y las frases de VERA cuando votan a otra persona.
