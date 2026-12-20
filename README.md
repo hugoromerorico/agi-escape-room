@@ -43,11 +43,14 @@ En el panel (`/agi/gm`) se crea una partida y sale una URL para todos: cada uno 
 
 Se publica en `https://cherrykite.com/agi`, igual que los productos de `micros`: las rutas `cherrykite.com/agi` y `cherrykite.com/agi/*` están en `wrangler.jsonc` y ganan al hub, que es dueño del resto del dominio. Se despliega desde el ordenador, sin CI.
 
+Con [Task](https://taskfile.dev) (`brew install go-task`), como en micros:
+
 ```sh
-npx wrangler login               # una vez, con la cuenta de Cloudflare de cherrykite.com
-npm run secreto                  # una vez: guarda GM_CLAVE en Cloudflare
-npm run deploy                   # tipos, tests, cliente y wrangler deploy
-npm run logs                     # registros en directo
+task install                     # dependencias
+task login                       # una vez, con la cuenta de Cloudflare de cherrykite.com
+task secreto                     # una vez: guarda GM_CLAVE en Cloudflare
+task deploy                      # tipos, tests, cliente y wrangler deploy
+task logs                        # registros en directo
 ```
 
 Panel: `https://cherrykite.com/agi/gm`.

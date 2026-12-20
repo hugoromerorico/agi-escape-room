@@ -1,0 +1,35 @@
+# Tareas del juego, como en micros: `task --list` para verlas todas.
+version: "3"
+
+tasks:
+  default:
+    cmd: task --list
+    silent: true
+
+  install:
+    desc: Instalar dependencias
+    cmd: npm install
+
+  dev:
+    desc: Servidor local en http://localhost:8787/agi/gm (clave de GM en .dev.vars)
+    cmd: npm run dev
+
+  check:
+    desc: Tipos y tests
+    cmd: npm run check
+
+  login:
+    desc: Iniciar sesión en Cloudflare con la cuenta de cherrykite.com (una vez)
+    cmd: npx wrangler login
+
+  secreto:
+    desc: Guardar la clave de GM (GM_CLAVE) en Cloudflare (una vez, o para cambiarla)
+    cmd: npx wrangler secret put GM_CLAVE
+
+  deploy:
+    desc: Comprobar, empaquetar el cliente y desplegar en https://cherrykite.com/agi
+    cmd: npm run deploy
+
+  logs:
+    desc: Registros de producción en directo
+    cmd: npx wrangler tail

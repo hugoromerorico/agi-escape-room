@@ -7,8 +7,6 @@
     "dev": "npm run build:cliente && wrangler dev",
     "check": "npm run typecheck && npm test",
     "deploy": "npm run check && npm run build:cliente && wrangler deploy",
-    "secreto": "wrangler secret put GM_CLAVE",
-    "logs": "wrangler tail",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p src/cliente"
   },

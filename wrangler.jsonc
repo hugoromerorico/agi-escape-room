@@ -22,5 +22,5 @@
     "bindings": [{ "name": "PARTIDA", "class_name": "Partida" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Partida"] }]
-  // GM_CLAVE: secreto. En local, en .dev.vars; en Cloudflare, `npm run secreto`.
+  // GM_CLAVE: secreto. En local, en .dev.vars; en Cloudflare, `task secreto`.
 }
