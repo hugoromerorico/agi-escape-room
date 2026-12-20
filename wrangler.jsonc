@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "desconexion",
+  "main": "src/worker.ts",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "PARTIDA", "class_name": "Partida" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Partida"] }]
+  // GM_CLAVE: secreto. En local, en .dev.vars; en Cloudflare, `npx wrangler secret put GM_CLAVE`.
+}
