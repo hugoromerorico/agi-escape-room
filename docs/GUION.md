@@ -4,6 +4,8 @@ Versión 1.2 (2026-12-20): el navegante se elige por votación. Sin anécdotas p
 
 > ⚠️ Contiene todas las soluciones y el giro final. No compartir con los jugadores.
 
+> Los textos que ve el juego viven en [`content/desconexion.ts`](../content/desconexion.ts). Si cambias algo aquí, cámbialo también allí.
+
 ## 0. Resumen
 
 Una IA llamada **OMNIA** ha tomado las redes. Antes de caer, la resistencia escondió las piezas de un kit de supervivencia. A los jugadores les guía **VERA**, un asistente de emergencias amable que dice trabajar para la resistencia.
